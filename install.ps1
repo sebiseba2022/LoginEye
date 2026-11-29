@@ -10,6 +10,36 @@ $ErrorActionPreference = "Continue"
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Definition
 Set-Location $ScriptDir
 
+if (-not $ElevatedOnly) {
+    $ConsentMessage = @"
+LoginEye poate folosi automat camera web la autentificari reusite, deblocari si incercari esuate de conectare. Aplicatia ruleaza in fundal si salveaza fotografiile si jurnalele local, in folderul aplicatiei.
+
+Instalarea configureaza pornirea automata si sarcini Windows; poate solicita drepturi de Administrator pentru monitorizarea incercarilor esuate.
+
+Continuand, confirmi ca detii dispozitivul sau esti autorizat sa il configurezi si iti dai consimtamantul pentru aceste functii.
+
+Alegi Da pentru a-ti da consimtamantul. Alegi Nu pentru a anula instalarea.
+"@
+    try {
+        Add-Type -AssemblyName System.Windows.Forms -ErrorAction Stop
+        $Consent = [System.Windows.Forms.MessageBox]::Show(
+            $ConsentMessage,
+            "LoginEye - Consimtamant necesar",
+            [System.Windows.Forms.MessageBoxButtons]::YesNo,
+            [System.Windows.Forms.MessageBoxIcon]::Warning,
+            [System.Windows.Forms.MessageBoxDefaultButton]::Button2
+        )
+    } catch {
+        Write-Host "[EROARE] Nu s-a putut afisa dialogul de consimtamant: $_" -ForegroundColor Red
+        exit 1
+    }
+
+    if ($Consent -ne [System.Windows.Forms.DialogResult]::Yes) {
+        Write-Host "[i] Instalare anulata. Nu au fost facute modificari." -ForegroundColor Yellow
+        exit 0
+    }
+}
+
 $IsAdmin = ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole(
     [Security.Principal.WindowsBuiltInRole]::Administrator
 )

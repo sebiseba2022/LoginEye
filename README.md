@@ -28,9 +28,12 @@ Format fișiere: `FAIL_YYYYMMDD_HHMMSS.jpg` / `PASS_YYYYMMDD_HHMMSS.jpg`
 
 1. Deschide folderul aplicației (`c:\Stocare\GithubRepos\logineye\`).
 2. Fă dublu-click pe fișierul **`install.bat`**.
-3. Acceptă promptul **UAC (Run as Administrator)**.
+3. Citește dialogul de consimțământ și alege **Da** pentru a continua; **Nu** anulează instalarea fără modificări.
+4. Acceptă promptul **UAC (Run as Administrator)** dacă dorești activarea monitorizării încercărilor eșuate înainte de autentificare.
 
-Scriptul de instalare va realiza automat:
+Dialogul explică faptul că LoginEye poate folosi automat camera web la autentificări/deblocări reușite și încercări eșuate, rulează în fundal și salvează fotografiile și jurnalele local. Instalarea configurează pornirea automată și sarcinile Windows.
+
+După consimțământ, scriptul de instalare va realiza automat:
 1. Activează politicile de audit Windows pentru evenimente de autentificare (`auditpol` pentru Event ID 4625 - parolă greșită și Event ID 4624 - autentificare reușită).
 2. Înregistrează sarcinile planificate în **Windows Task Scheduler**:
    - `LoginEye_Daemon`: Rulează automat la pornirea sistemului și la logare cu privilegii ridicate.
